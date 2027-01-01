@@ -107,9 +107,51 @@ Number Using map
     }
         return 0;
     }
+
+Limitation of Array Hashing 
+ Array hashing works well when the maximum element is small.
+ If numbers are very large, creating a large hash array wastes memory.
+ If numbers are negative, direct array indexing won't work.
+ In these situations, use map or unordered_map.
+Example:
+ int arr[] = {1000000, 5000000, 10000000};
+ Creating a hash array for these values is not memory-efficient.
+
+ASCII Character Hashing 
+ int hash[256] = {0};
+ for(int i = 0; i < s.size(); i++) {
+    hash[s[i]]++;
+ }
+
+Fetching:
+ cout << hash[c];
+
+ Lowercase letters: 26
+ Uppercase letters: 26
+ ASCII characters: 256
+
+Collision in Hashing 
+ Collision occurs when two or more different keys get mapped to the same hash index.
+
+Example:
+ Suppose two different keys produce the same hash index. They collide.
+
+Common collision-handling techniques:
+ 1. Separate Chaining
+ 2. Open Addressing
+
 Time compacity -> Map
  Storing and fetching both of them in map -> (logN) in all cases best, average and worst case
 
 Unordered Map -> we can also use in map
  In Storing and Fetching both of them in map -> O(1) in best and average case O(N) in worst case
-*/
+ 
+Important Map Operations 
+ map<int, int> mpp;
+ mpp[1] = 10;       // Insert
+ mpp[2]++;          // Increase frequency
+ mpp.erase(1);      // Delete key
+ mpp.size();        // Number of keys
+ mpp.empty();       // Check whether empty
+ mpp.find(2);       // Search for key
+ */
